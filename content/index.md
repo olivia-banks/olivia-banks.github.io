@@ -23,6 +23,6 @@ sidecountry skiing, if it weren't so expensive!
 I am currently an honors student at the University of Utah, pursuing a dual undergraduate degree
 in computer science and biology, with an emphasis on ecology, evolution, and environmental biology.
 
-You can find me on [SourceHut](https://sr.ht/~oliviabanks) and [GitHub](https://github.com/olivia-banks).
+You can find me on [sourcehut](https://sr.ht/~oliviabanks) and [GitHub](https://github.com/olivia-banks).
 I sometimes talk on [the orange site](https://news.ycombinator.com/threads?id=olivia-banks).
 
