@@ -188,7 +188,9 @@ def load_slideshow(images):
         asset = images[f"/img/slide/{path.name}"]
         groups.setdefault(category, []).append({
             "name": path.name,
-            "picture": image_assets.picture_markup(asset, {"alt": alt}, image_assets.SLIDESHOW_SIZES),
+            "picture": image_assets.picture_markup(
+                asset, {"alt": alt, "loading": "lazy"}, image_assets.SLIDESHOW_SIZES
+            ),
         })
 
     first = next(
