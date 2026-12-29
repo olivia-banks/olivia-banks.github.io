@@ -1,4 +1,5 @@
 import datetime
+import hashlib
 import os
 import re
 import pathlib
@@ -170,6 +171,7 @@ def render_registry_to_files(registry, template_env):
         template_param_pack = {
             "title": file_data["metadata"]["title"],
             "meta": file_data["metadata"],
+            "page_path": output_path.relative_to(OUTPUT_DIR),
             "rendered_on": datetime.datetime.now(),
             "registry": registry,
         }
@@ -229,7 +231,14 @@ def build_site():
     print("Starting site build...")
 
     template_env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
-    template_env.globals.update(get_from_registry=get_from_registry, post_url=post_url)
+    stylesheets = {}
+    for name in ("page.css", "article.css", "highlight.css"):
+        path = pathlib.Path("style") / name
+        digest = hashlib.sha256((pathlib.Path(CONTENT_DIR) / path).read_bytes())
+        stylesheets[name] = f"/{path.as_posix()}?v={digest.hexdigest()[:12]}"
+    template_env.globals.update(
+        get_from_registry=get_from_registry, post_url=post_url, stylesheets=stylesheets
+    )
 
     markdown_registry = create_markdown_registry()
 

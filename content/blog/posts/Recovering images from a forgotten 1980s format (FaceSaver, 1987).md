@@ -170,7 +170,7 @@ $ tree .
 └── shirriff.ppm
 ```
 
-<div style="display: flex; justify-content: center; align-items: center; margin-left: auto; margin-right: auto; gap: 1.5rem;">
+<div class="image-gallery">
 <img src="/img/facesaver-mgbaker.png" alt="A woman with bangs beaming into the camera." />
 <img src="/img/facesaver-jhh.png" alt="A man with glasses looking into camera, head tilted slightly." />
 <img src="/img/facesaver-ouster.png" alt="A man with parted hair looking directly into the camera, smiling." />

@@ -28,179 +28,178 @@ span.linenos.special {
     padding-right: 5px;
 }
 .highlight .hll {
-    background-color: #a8a19f;
+    background-color: #dedad4;
 }
 .highlight {
-    background: #f1efee;
-    color: #68615e;
+    color: var(--text-color);
 }
 .highlight .c {
-    color: #9c9491;
+    color: #68625f;
 } /* Comment */
 .highlight .err {
-    color: #f22c40;
+    color: #a32b3d;
 } /* Error */
 .highlight .k {
-    color: #6666ea;
+    color: #5445a0;
 } /* Keyword */
 .highlight .l {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal */
 .highlight .o {
-    color: #3d97b8;
+    color: #22647c;
 } /* Operator */
 .highlight .ch {
-    color: #9c9491;
+    color: #68625f;
 } /* Comment.Hashbang */
 .highlight .cm {
-    color: #9c9491;
+    color: #68625f;
 } /* Comment.Multiline */
 .highlight .cp {
-    color: #c33ff3;
+    color: #82429c;
 } /* Comment.Preproc */
 .highlight .cpf {
-    color: #7b9726;
+    color: #46601d;
 } /* Comment.PreprocFile */
 .highlight .c1 {
-    color: #9c9491;
+    color: #68625f;
 } /* Comment.Single */
 .highlight .cs {
-    color: #9c9491;
+    color: #68625f;
 } /* Comment.Special */
 .highlight .kc {
-    color: #6666ea;
+    color: #5445a0;
 } /* Keyword.Constant */
 .highlight .kd {
-    color: #6666ea;
+    color: #5445a0;
 } /* Keyword.Declaration */
 .highlight .kn {
-    color: #6666ea;
+    color: #5445a0;
 } /* Keyword.Namespace */
 .highlight .kp {
-    color: #6666ea;
+    color: #5445a0;
 } /* Keyword.Pseudo */
 .highlight .kr {
-    color: #6666ea;
+    color: #5445a0;
 } /* Keyword.Reserved */
 .highlight .kt {
-    color: #f22c40;
+    color: #a32b3d;
 } /* Keyword.Type */
 .highlight .ld {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.Date */
 .highlight .m {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number */
 .highlight .s {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String */
 .highlight .na {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Attribute */
 .highlight .nb {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Builtin */
 .highlight .nc {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Class */
 .highlight .no {
-    color: #df5320;
+    color: #9b451f;
 } /* Name.Constant */
 .highlight .nd {
-    color: #df5320;
+    color: #9b451f;
 } /* Name.Decorator */
 .highlight .nf {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Function */
 .highlight .nn {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Namespace */
 .highlight .nt {
-    color: #6666ea;
+    color: #5445a0;
 } /* Name.Tag */
 .highlight .nv {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Variable */
 .highlight .ow {
-    color: #6666ea;
+    color: #5445a0;
 } /* Operator.Word */
 .highlight .w {
     color: #68615e;
 } /* Text.Whitespace */
 .highlight .mb {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number.Bin */
 .highlight .mf {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number.Float */
 .highlight .mh {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number.Hex */
 .highlight .mi {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number.Integer */
 .highlight .mo {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number.Oct */
 .highlight .sa {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Affix */
 .highlight .sb {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Backtick */
 .highlight .sc {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Char */
 .highlight .dl {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Delimiter */
 .highlight .sd {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Doc */
 .highlight .s2 {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Double */
 .highlight .se {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Escape */
 .highlight .sh {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Heredoc */
 .highlight .si {
-    color: #c33ff3;
+    color: #82429c;
 } /* Literal.String.Interpol */
 .highlight .sx {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Other */
 .highlight .sr {
-    color: #3d97b8;
+    color: #22647c;
 } /* Literal.String.Regex */
 .highlight .s1 {
-    color: #7b9726;
+    color: #46601d;
 } /* Literal.String.Single */
 .highlight .ss {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.String.Symbol */
 .highlight .bp {
-    color: #f22c40;
+    color: inherit;
 } /* Name.Builtin.Pseudo */
 .highlight .fm {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Function.Magic */
 .highlight .vc {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Variable.Class */
 .highlight .vg {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Variable.Global */
 .highlight .vi {
-    color: #f22c40;
+    color: #a32b3d;
 } /* Name.Variable.Instance */
 .highlight .vm {
-    color: #407ee7;
+    color: #275990;
 } /* Name.Variable.Magic */
 .highlight .il {
-    color: #df5320;
+    color: #9b451f;
 } /* Literal.Number.Integer.Long */
 
 @media (prefers-color-scheme: dark) {
@@ -234,176 +233,172 @@ span.linenos.special {
     .highlight .hll {
         background-color: #68615e;
     }
-    .highlight {
-        background: #1b1918;
-        color: #a8a19f;
-    }
     .highlight .c {
-        color: #766e6b;
+        color: #aaa39c;
     } /* Comment */
     .highlight .err {
-        color: #f22c40;
+        color: #e7a0a7;
     } /* Error */
     .highlight .k {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Keyword */
     .highlight .l {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal */
     .highlight .o {
-        color: #3d97b8;
+        color: #83c1d1;
     } /* Operator */
     .highlight .ch {
-        color: #766e6b;
+        color: #aaa39c;
     } /* Comment.Hashbang */
     .highlight .cm {
-        color: #766e6b;
+        color: #aaa39c;
     } /* Comment.Multiline */
     .highlight .cp {
-        color: #c33ff3;
+        color: #d9a3e9;
     } /* Comment.Preproc */
     .highlight .cpf {
-        color: #7b9726;
+        color: #b4c887;
     } /* Comment.PreprocFile */
     .highlight .c1 {
-        color: #766e6b;
+        color: #aaa39c;
     } /* Comment.Single */
     .highlight .cs {
-        color: #766e6b;
+        color: #aaa39c;
     } /* Comment.Special */
     .highlight .kc {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Keyword.Constant */
     .highlight .kd {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Keyword.Declaration */
     .highlight .kn {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Keyword.Namespace */
     .highlight .kp {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Keyword.Pseudo */
     .highlight .kr {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Keyword.Reserved */
     .highlight .kt {
-        color: #f22c40;
+        color: #e7a0a7;
     } /* Keyword.Type */
     .highlight .ld {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.Date */
     .highlight .m {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number */
     .highlight .s {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String */
     .highlight .na {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Attribute */
     .highlight .nb {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Builtin */
     .highlight .nc {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Class */
     .highlight .no {
-        color: #df5320;
+        color: #eab28c;
     } /* Name.Constant */
     .highlight .nd {
-        color: #df5320;
+        color: #eab28c;
     } /* Name.Decorator */
     .highlight .nf {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Function */
     .highlight .nn {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Namespace */
     .highlight .nt {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Name.Tag */
     .highlight .nv {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Variable */
     .highlight .ow {
-        color: #6666ea;
+        color: #b5a6e8;
     } /* Operator.Word */
     .highlight .w {
         color: #a8a19f;
     } /* Text.Whitespace */
     .highlight .mb {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number.Bin */
     .highlight .mf {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number.Float */
     .highlight .mh {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number.Hex */
     .highlight .mi {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number.Integer */
     .highlight .mo {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number.Oct */
     .highlight .sa {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Affix */
     .highlight .sb {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Backtick */
     .highlight .sc {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Char */
     .highlight .dl {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Delimiter */
     .highlight .sd {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Doc */
     .highlight .s2 {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Double */
     .highlight .se {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Escape */
     .highlight .sh {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Heredoc */
     .highlight .si {
-        color: #c33ff3;
+        color: #d9a3e9;
     } /* Literal.String.Interpol */
     .highlight .sx {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Other */
     .highlight .sr {
-        color: #3d97b8;
+        color: #83c1d1;
     } /* Literal.String.Regex */
     .highlight .s1 {
-        color: #7b9726;
+        color: #b4c887;
     } /* Literal.String.Single */
     .highlight .ss {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.String.Symbol */
     .highlight .bp {
-        color: #f22c40;
+        color: inherit;
     } /* Name.Builtin.Pseudo */
     .highlight .fm {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Function.Magic */
     .highlight .vc {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Variable.Class */
     .highlight .vg {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Variable.Global */
     .highlight .vi {
-        color: #f22c40;
+        color: #e7a0a7;
     } /* Name.Variable.Instance */
     .highlight .vm {
-        color: #407ee7;
+        color: #9dbce5;
     } /* Name.Variable.Magic */
     .highlight .il {
-        color: #df5320;
+        color: #eab28c;
     } /* Literal.Number.Integer.Long */
 }

@@ -1,4 +1,6 @@
 {% autoescape false %}
+{% set is_home = page_path.as_posix() == 'index.html' %}
+{% set is_blog_index = page_path.as_posix() == 'blog/index.html' %}
 
 <!doctype html>
 <html lang="en">
@@ -18,48 +20,67 @@
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://oliviactl.net/img/og-image.jpg" />
 
-        <title>{{ title }} - Olivia Banks</title>
-        <link rel="stylesheet" href="/style/page.css" />
-        <link rel="stylesheet" href="/style/article.css" />
-        <link rel="stylesheet" href="/style/highlight.css" />
+        <title>{{ title | e }} - Olivia Banks</title>
+        {% for url in stylesheets.values() %}
+        <link rel="stylesheet" href="{{ url }}" />
+        {% endfor %}
         <script src="/js/page.js"></script>
     </head>
     <body>
-        <header>
-            <h1>oliviactl.net (Olivia Banks)</h1>
-            <nav>
-                <a href="/">Home</a>
-                <a href="/blog">Blog</a>
-                <a href="/#personal-projects" class="disabled">Work</a>
-                <a href="/#projects-i%E2%80%99ve-contributed-to">Contributions</a>
+        <header class="site-header">
+            <nav aria-label="Main">
+                <a href="/"{% if is_home %} aria-current="page"{% endif %}>Home</a>
+                <a href="/blog/"{% if is_blog_index %} aria-current="page"{% elif page_path.parts[0] == 'blog' %} aria-current="true"{% endif %}>Blog</a>
+                <span aria-disabled="true">Work</span>
+                <span aria-disabled="true">Résumé</span>
                 <a href="mailto:active.job2280@fastmail.com">Contact</a>
-                <a href="/Olivia_banks_resume_may_2025.pdf" class="disabled">Résumé</a>
             </nav>
         </header>
 
-        <main>
-            <div>
-                <h2 id="article-title" style="margin-bottom: 0px;">{{ title }}</h2>
-
+        <main{% if is_home %} class="home-page"{% endif %}>
+            <header class="page-heading">
+                <h1>{{ title | e }}</h1>
                 {% if meta.type == 'page' %}
-                <sub>Last updated {{ meta.date }}</sub>
+                <p class="page-date">Last updated <time datetime="{{ meta.date }}">{{ meta.date }}</time></p>
                 {% endif %}
-            </div>
+            </header>
 
-            {% if meta.type == 'page' %}
-            <nav class="table-of-contents">
+            {% if meta.type == 'page' and toc %}
+            <nav class="table-of-contents" aria-labelledby="contents-title">
+                <h2 id="contents-title">Contents</h2>
                 {{ toc }}
             </nav>
             {% endif %}
 
+            {% if content | trim %}
             <article>{{ content }}</article>
+            {% endif %}
+
+            {% if is_home or is_blog_index %}
+            {% set posts = get_from_registry(registry, 'content/blog/') %}
+            <section class="posts"{% if is_home %} aria-labelledby="recent-posts"{% endif %}>
+                {% if is_home %}
+                <h2 id="recent-posts">Recent posts</h2>
+                {% set posts = posts[:3] %}
+                {% endif %}
+                <ol class="post-list" start="0">
+                    {% for post in posts %}
+                    <li>
+                        <a href="/{{ post_url(post) | urlencode }}">{{ post.metadata.title | e }}</a>
+                        — {{ post.metadata.description | e }}
+                        <time datetime="{{ post.metadata.date }}">({{ post.metadata.date }})</time>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </section>
+            {% endif %}
         </main>
 
         <footer>
             <p>&copy; {{ year }} Olivia Banks</p>
             <p hidden class="license only-script">
-                <button onclick="redirectToMarkdown()" id="markdown-button">
-                    <a>Want this page in markdown?</a>
+                <button type="button" onclick="redirectToMarkdown()" id="markdown-button">
+                    Want this page in markdown?
                 </button>
             </p>
             <p class="license">

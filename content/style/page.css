@@ -1,70 +1,81 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-
 :root {
-    --bg-color: #fff;
-    --text-color: #000;
-    --link-color: blue;
-    --link-hover-color: #0000ee;
-    --border-color: #ddd;
-    --border-color-strong: #ccc;
-    --nav-link-color: blue;
-    --toc-border: #ccc;
-    --toc-sub-border: #ddd;
-    --button-color: blue;
-    --footer-text: #555;
-    --footer-border: #ddd;
-    --footer-license: #666;
-    --footer-rendered: #777;
-    --code-bg: #f5f5f5;
+    color-scheme: light dark;
+    --bg-color: #fcfbf8;
+    --text-color: #25282d;
+    --muted-color: #595f69;
+    --link-color: #275990;
+    --link-hover-color: #163c68;
+    --border-color: #deddd8;
+    --code-bg: #efeee9;
+    --code-panel: #f3f2ee;
+    --font-sans: system-ui, sans-serif;
+    --font-prose: Georgia, "Times New Roman", serif;
+    --font-code: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --reading-width: 68ch;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-color: #1c1c1c;
-        --text-color: #d0d0d0;
-        --link-color: #8eaad6;
-        --link-hover-color: #b0c4e8;
-        --nav-link-color: #8eaad6;
-        --toc-border: #666;
-        --toc-sub-border: #555;
-        --button-color: #8eaad6;
-        --footer-text: #999;
-        --footer-border: #2b2b2b;
-        --footer-license: #777;
-        --footer-rendered: #666;
-        --code-bg: #2a2a2a;
+        --text-color: #e0dedb;
+        --muted-color: #aaa8a5;
+        --link-color: #a3c1e8;
+        --link-hover-color: #cbdef8;
+        --border-color: #3d3d3b;
+        --code-bg: #30302f;
+        --code-panel: #242423;
     }
 }
 
 body {
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-        Arial, sans-serif;
-    margin: 40px auto;
-    max-width: 800px;
-    padding: 0 20px;
+    margin: 0 auto;
+    max-width: 52rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-block-start: clamp(1rem, 4vw, 2.25rem);
+    font-family: var(--font-sans);
     line-height: 1.6;
     background-color: var(--bg-color);
     color: var(--text-color);
 }
 
-p,
-li,
-span,
-#markdown-button {
-    font-family: Georgia, "Times New Roman", Times, serif;
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font: 1rem/1.5 var(--font-sans);
 }
 
-h1,
-h2,
-h3,
-h4 {
-    font-weight: 600;
+.site-header [aria-disabled] {
+    color: var(--muted-color);
+}
+
+.site-header [aria-current] {
+    text-decoration: underline;
+}
+
+.page-heading {
+    margin: clamp(1.25rem, 4vw, 1.75rem) 0 1.25rem;
+}
+
+.page-heading h1 {
+    max-width: 24ch;
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.2;
+}
+
+.page-date {
+    color: var(--muted-color);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    margin: 0.75rem 0 0;
 }
 
 a {
     color: var(--link-color);
     text-decoration: none;
+    text-underline-offset: 0.2em;
 }
 
 a:hover {
@@ -72,110 +83,107 @@ a:hover {
     text-decoration: underline;
 }
 
-nav {
-    margin-bottom: 20px;
-}
-
-nav a {
-    margin-right: 15px;
-    color: var(--nav-link-color);
-}
-
-li {
-    text-align: left;
-}
-
-ol {
-    list-style-type: devanagari;
-}
-
 code {
-    background-color: var(--code-bg);
-    padding: 2px 4px;
-    border-radius: 4px;
+    font-family: var(--font-code);
+    font-size: 0.875em;
 }
 
-button {
-    background: none !important;
-    border: none;
-    padding: 0 !important;
-    color: var(--button-color);
-    text-decoration: none;
-    cursor: pointer;
+:not(pre) > code {
+    background-color: var(--code-bg);
+    padding: 0.125em 0.25em;
+    border-radius: 0.25rem;
 }
 
 .table-of-contents {
-    margin-bottom: 20px;
-    max-width: 600px;
-    font-size: 0.95em;
-    border-left: 3px solid var(--toc-border);
-    color: var(--text-color);
+    max-width: var(--reading-width);
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+}
+
+.table-of-contents h2 {
+    margin: 0 0 0.4rem;
+    color: var(--muted-color);
+    font-size: inherit;
+    font-weight: 600;
 }
 
 .table-of-contents ul {
-    padding-left: 20px;
+    margin: 0;
+    padding-inline-start: 0;
     list-style-type: none;
 }
 
 .table-of-contents li {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    padding-block: 0.15rem;
 }
 
 .table-of-contents ul ul {
-    padding-left: 15px;
-    border-left: 2px solid var(--toc-sub-border);
-    margin-left: 10px;
+    padding-inline-start: 1rem;
+}
+
+article + .posts {
+    margin-top: 2rem;
+}
+
+.posts > h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.post-list {
+    max-width: var(--reading-width);
+    margin: 0;
+    padding-inline-start: 1.5em;
+    font-family: var(--font-prose);
+    list-style-type: decimal;
+    list-style-type: devanagari;
+}
+
+.home-page article {
+    font-size: 1.125rem;
+}
+
+.post-list li + li {
+    margin-top: 0.6em;
+}
+
+.post-list a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.065em;
+}
+
+.post-list time {
+    color: var(--muted-color);
+    white-space: nowrap;
 }
 
 footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    padding-left: 20px;
-    padding-right: 20px;
-    text-align: center;
-    font-size: 0.9em;
-    color: var(--footer-text);
-    border-top: 1px solid var(--footer-border);
+    margin-top: 3.5rem;
+    padding: 1.25rem 0 2rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    color: var(--muted-color);
 }
 
-footer .license {
-    margin-top: 10px;
-    font-size: 0.85em;
-    color: var(--footer-license);
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+footer p {
+    margin: 0.5rem 0;
 }
 
+footer .license,
 footer .rendered {
-    font-size: 0.8em;
-    color: var(--footer-rendered);
-    margin-top: 5px;
+    max-width: 75ch;
+    font-size: 0.8125rem;
 }
 
-footer a {
+#markdown-button {
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--link-color);
-    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
 }
 
-footer a:hover {
-    color: var(--link-hover-color);
+#markdown-button:hover {
     text-decoration: underline;
-}
-
-.disabled {
-    pointer-events: none;
-    cursor: default;
-    color: gray;
-    text-decoration: none;
-    opacity: 0.6;
-    user-select: none;
-}
-
-@media (max-width: 600px) {
-    main {
-        text-align: justify;
-        line-height: 1.45;
-    }
 }

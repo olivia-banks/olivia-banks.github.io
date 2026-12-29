@@ -13,7 +13,7 @@ Firefox includes a tool to parse and look into these files, but it can't be used
 
 The `.fxsnapshot` format is just a `.gz` archive that contains some raw binary data. The data is encoded as the length of a message, followed by the binary representation of a message. The binary data of each individual message is some Google Protocol Buffer data, the schema for which can be found in the Firefox source tree. The `CoreDump.proto` handily provides a specification of the file.
 
-<img src="/img/core_dump_layout.svg" style="width: 70%; display: block; margin: 0 auto;"/>
+<img src="/img/core_dump_layout.svg" style="width: 70%; display: block; margin: 0 auto; background-color: #fff;"/>
 
 ## Implementation
 Now let's write a tool to deal with this format, and we'll do it in Python for simplicity. Let's scaffold the program:
