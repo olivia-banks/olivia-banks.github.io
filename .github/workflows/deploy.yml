@@ -28,10 +28,18 @@ jobs:
         run: pip install uv
 
       - name: Install dependencies
-        run: uv sync --all-extras --dev
+        run: uv sync --locked --no-install-project
+
+      - name: Cache optimized images
+        uses: actions/cache@v4
+        with:
+          path: .cache/images
+          key: images-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('builder/images.py', 'uv.lock') }}-${{ hashFiles('content/img/**') }}
+          restore-keys: |
+            images-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('builder/images.py', 'uv.lock') }}-
 
       - name: Build site
-        run: uv run -m builder
+        run: uv run --no-sync -m builder
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

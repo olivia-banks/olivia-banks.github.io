@@ -1,0 +1,85 @@
+function shuffle(photos) {
+  const shuffled = [...photos];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+
+  return shuffled;
+}
+
+const slideshow = document.querySelector("[data-slideshow]");
+const { first, groups } = JSON.parse(slideshow.dataset.slideshow);
+const photos = [first, ...shuffle(groups.flatMap(({ count, photos }) =>
+  shuffle(photos).slice(0, count)
+))];
+
+const pictureTemplate = document.createElement("template");
+const controls = slideshow.querySelector(".slideshow-controls");
+const [previous, next] = controls.querySelectorAll("button");
+const status = slideshow.querySelector(".slideshow-count");
+
+let current = 0;
+let currentPicture = slideshow.querySelector("picture");
+let preloadedPicture;
+
+function createPicture(photo) {
+  pictureTemplate.innerHTML = photo.picture;
+  return pictureTemplate.content.firstElementChild;
+}
+
+function preloadNext(picture) {
+  const image = picture.querySelector("img");
+  function preload() {
+    if (picture !== currentPicture) return;
+    const nextIndex = (current + 1) % photos.length;
+    const nextPicture = createPicture(photos[nextIndex]);
+    nextPicture.hidden = true;
+    nextPicture.querySelector("img").fetchPriority = "low";
+    
+    slideshow.append(nextPicture);
+    preloadedPicture = nextPicture;
+  }
+
+  if (image.complete) {
+    preload();
+  } else {
+    image.addEventListener("load", preload, { once: true });
+    image.addEventListener("error", preload, { once: true });
+  }
+}
+
+function showPhoto(offset) {
+  current = (current + offset + photos.length) % photos.length;
+  
+  let picture;
+  
+  if (offset === 1 && preloadedPicture) {
+    picture = preloadedPicture;
+    picture.hidden = false;
+    picture.querySelector("img").fetchPriority = "auto";
+  } else {
+    preloadedPicture?.remove();
+    picture = createPicture(photos[current]);
+  }
+  
+  preloadedPicture = undefined;
+  currentPicture.replaceWith(picture);
+  currentPicture = picture;
+  
+  updateCount();
+  preloadNext(picture);
+}
+
+function updateCount() {
+  status.textContent = `${current + 1} of ${photos.length}`;
+}
+
+if (photos.length > 1) {
+  updateCount();
+  status.hidden = false;
+  previous.addEventListener("click", () => showPhoto(-1));
+  next.addEventListener("click", () => showPhoto(1));
+  controls.hidden = false;
+  preloadNext(currentPicture);
+}

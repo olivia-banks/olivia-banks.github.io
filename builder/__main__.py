@@ -14,6 +14,11 @@ from pygments.formatters import html
 from jinja2 import Environment, FileSystemLoader
 from urllib.parse import quote
 
+if __package__:
+    from . import images as image_assets
+else:
+    import images as image_assets
+
 CONTENT_DIR = "content"
 OUTPUT_DIR = "dist"
 TEMPLATES_DIR = "templates"
@@ -158,7 +163,57 @@ def post_url(post):
     return post["output_path"].relative_to(OUTPUT_DIR)
 
 
-def render_registry_to_files(registry, template_env):
+def load_slideshow(images):
+    config_path = pathlib.Path(__file__).with_name("slideshow.yaml")
+    config = yaml.safe_load(config_path.read_text())
+    directory = pathlib.Path(CONTENT_DIR) / "img" / "slide"
+    descriptions = config.get("alt", {})
+    category_descriptions = {
+        "ME": "Photo of Olivia",
+        "LAND": "Landscape photo",
+        "HOBBY": "Photo from Olivia’s hobbies",
+    }
+
+    groups = {}
+    for path in sorted(directory.iterdir()):
+        if not path.is_file() or path.suffix.lower() not in image_assets.RASTER_EXTENSIONS:
+            continue
+
+        category, separator, _ = path.stem.partition("_")
+        if not category or not separator:
+            raise ValueError(f"Slideshow image must start with a category and underscore: {path.name}")
+
+        default_description = category_descriptions.get(category, "Photo from Olivia’s gallery")
+        alt = descriptions.get(path.name, default_description)
+        asset = images[f"/img/slide/{path.name}"]
+        groups.setdefault(category, []).append({
+            "name": path.name,
+            "picture": image_assets.picture_markup(asset, {"alt": alt}, image_assets.SLIDESHOW_SIZES),
+        })
+
+    first = next(
+        (photo for photos in groups.values() for photo in photos if photo["name"] == config["first"]),
+        None,
+    )
+
+    if first is None:
+        raise ValueError(f"Slideshow opener not found: {config['first']}")
+
+    if missing := config["counts"].keys() - groups.keys():
+        raise ValueError(f"Missing slideshow categories: {', '.join(sorted(missing))}")
+
+    selections = []
+    for category, photos in groups.items():
+        count = config["counts"].get(category, config["default_count"])
+        available = [photo for photo in photos if photo != first]
+        if type(count) is not int or not int(first in photos) <= count <= len(photos):
+            raise ValueError(f"Invalid slideshow count for {category}: {count} ({len(photos)} available)")
+
+        selections.append({"count": count - (first in photos), "photos": available})
+
+    return {"first": first, "groups": selections}
+
+def render_registry_to_files(registry, template_env, images):
     print("Rendering files to disk...")
 
     template = template_env.get_template("base.html")
@@ -185,6 +240,7 @@ def render_registry_to_files(registry, template_env):
         assert isinstance(content_html, str)
 
         content_html = postprocess_html_fragment(content_html)
+        content_html = image_assets.render_article_images(content_html, images)
         toc = render_toc_ul(render_state.env["toc_items"])
 
         html = template.render(content=content_html, toc=toc, **template_param_pack)
@@ -213,6 +269,8 @@ def copy_all_files():
             file_path = os.path.join(root, file)
             try:
                 rel_path = pathlib.Path(file_path).relative_to(CONTENT_DIR)
+                if rel_path.parts[0] == "img" and rel_path.suffix.lower() in image_assets.RASTER_EXTENSIONS:
+                    continue
                 output_path = pathlib.Path(OUTPUT_DIR) / rel_path
 
                 print(f"Copied {file_path} -> {output_path}")
@@ -231,18 +289,28 @@ def build_site():
     print("Starting site build...")
 
     template_env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
+    images = image_assets.build_images(
+        pathlib.Path(CONTENT_DIR), pathlib.Path(OUTPUT_DIR), pathlib.Path(".cache/images")
+    )
     stylesheets = {}
     for name in ("page.css", "article.css", "highlight.css"):
         path = pathlib.Path("style") / name
         digest = hashlib.sha256((pathlib.Path(CONTENT_DIR) / path).read_bytes())
         stylesheets[name] = f"/{path.as_posix()}?v={digest.hexdigest()[:12]}"
+
+    slideshow_path = pathlib.Path("js/slideshow.js")
+    slideshow_digest = hashlib.sha256((pathlib.Path(CONTENT_DIR) / slideshow_path).read_bytes())
     template_env.globals.update(
-        get_from_registry=get_from_registry, post_url=post_url, stylesheets=stylesheets
+        get_from_registry=get_from_registry,
+        post_url=post_url,
+        stylesheets=stylesheets,
+        slideshow=load_slideshow(images),
+        slideshow_script=f"/{slideshow_path.as_posix()}?v={slideshow_digest.hexdigest()[:12]}",
     )
 
     markdown_registry = create_markdown_registry()
 
-    render_registry_to_files(markdown_registry, template_env)
+    render_registry_to_files(markdown_registry, template_env, images)
 
     copy_all_files()
 

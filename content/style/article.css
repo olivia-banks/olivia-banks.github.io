@@ -102,4 +102,9 @@ article .image-gallery {
 
 article .image-gallery img {
     margin: 0;
+    display: block;
+}
+
+article .image-gallery picture {
+    max-width: 100%;
 }
