@@ -8,16 +8,43 @@ function shuffle(photos) {
   return shuffled;
 }
 
+function orderPhotos(first, groups) {
+  const selected = [first, ...groups.flatMap(({ count, photos }) =>
+    shuffle(photos).slice(0, count)
+  )];
+  const categories = new Map();
+  for (const photo of selected) {
+    const category = photo.name.split("_", 1)[0];
+    if (!categories.has(category)) categories.set(category, []);
+    categories.get(category).push(photo);
+  }
+
+  const buckets = shuffle([...categories.values()]);
+  buckets.sort((left, right) => right.length - left.length);
+
+  // Fill alternating slots with the largest groups first to spread out repeats.
+  const ordered = new Array(selected.length);
+  let index = 0;
+  for (const photo of buckets.flatMap(shuffle)) {
+    if (index >= ordered.length) index = 1;
+    ordered[index] = photo;
+    index += 2;
+  }
+
+  // Rotate the loop to the fixed opener without changing which photos touch.
+  const start = ordered.indexOf(first);
+  return [...ordered.slice(start), ...ordered.slice(0, start)];
+}
+
 const slideshow = document.querySelector("[data-slideshow]");
 const { first, groups } = JSON.parse(slideshow.dataset.slideshow);
-const photos = [first, ...shuffle(groups.flatMap(({ count, photos }) =>
-  shuffle(photos).slice(0, count)
-))];
+const photos = orderPhotos(first, groups);
 
 const pictureTemplate = document.createElement("template");
 const controls = slideshow.querySelector(".slideshow-controls");
 const [previous, next] = controls.querySelectorAll("button");
 const status = slideshow.querySelector(".slideshow-count");
+const slideshowViewport = window.matchMedia("(width >= 40rem)");
 
 let current = 0;
 let currentPicture = slideshow.querySelector("picture");
@@ -25,13 +52,16 @@ let preloadedPicture;
 
 function createPicture(photo) {
   pictureTemplate.innerHTML = photo.picture;
-  return pictureTemplate.content.firstElementChild;
+  const picture = pictureTemplate.content.firstElementChild;
+  picture.querySelector("img").loading = "eager";
+  return picture;
 }
 
 function preloadNext(picture) {
+  if (!slideshowViewport.matches || preloadedPicture) return;
   const image = picture.querySelector("img");
   function preload() {
-    if (picture !== currentPicture) return;
+    if (picture !== currentPicture || !slideshowViewport.matches || preloadedPicture) return;
     const nextIndex = (current + 1) % photos.length;
     const nextPicture = createPicture(photos[nextIndex]);
     nextPicture.hidden = true;
@@ -81,5 +111,6 @@ if (photos.length > 1) {
   previous.addEventListener("click", () => showPhoto(-1));
   next.addEventListener("click", () => showPhoto(1));
   controls.hidden = false;
+  slideshowViewport.addEventListener("change", () => preloadNext(currentPicture));
   preloadNext(currentPicture);
 }
